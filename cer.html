@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Governance Mastery Certificate</title>
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background: url('bag1.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100vh;
+            position: relative;
+            margin: 0;
+        }
+        .header {
+            width: 100%;
+            background-color: rgba(231, 76, 60, 0.8); /* Red background with opacity */
+            color: #fff;
+            padding: 20px;
+            font-size: 36px;
+            font-weight: bold;
+            text-transform: uppercase;
+            position: relative;
+        }
+        .certificate {
+            display: none;
+            border: 12px solid gold;
+            width: 95%;
+            height: 85vh; /* Increased height */
+            margin: 20px auto;
+            padding: 40px;
+            background-color: #d3d3d3;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+            font-family: 'Times New Roman', serif;
+        }
+        .certificate h1 {
+            font-size: 70px;
+            color: #2C3E50;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+        .certificate h2 {
+            font-size: 40px;
+            color: #E74C3C;
+            margin: 20px 0;
+        }
+        .certificate p {
+            font-size: 24px;
+            color: #34495E;
+            margin: 20px 0;
+        }
+        .certificate .highlight {
+            color: #2980B9;
+            font-weight: bold;
+        }
+        .certificate .decoration {
+            font-size: 18px;
+            color: #95A5A6;
+            font-style: italic;
+        }
+        .certificate .logo {
+            position: absolute;
+            top: 10px;
+            right: 10px; /* Adjusted to top-right */
+        }
+        .certificate .logo img {
+            width: 100px; /* Adjust the width as needed */
+            height: auto;
+        }
+        .certificate .signature {
+            position: absolute;
+            bottom: 10px; /* Aligned to bottom-left */
+            left: 10px;
+            font-size: 24px;
+            color: #2C3E50;
+            font-family: 'Great Vibes', cursive; /* Updated to a more stylish cursive font */
+            font-style: italic;
+            text-decoration: underline; /* Added underline */
+        }
+        .certificate .professor {
+            position: absolute;
+            bottom: 10px; /* Adjusted position */
+            right: 10px;
+            font-size: 24px;
+            color: #2C3E50;
+            text-align: right;
+        }
+        .certificate .professor .provided-by {
+            font-size: 18px;
+            color: #95A5A6;
+            font-style: italic;
+        }
+        .certificate .email {
+            font-size: 24px;
+            color: #2C3E50;
+            text-align: center;
+        }
+        .input-field {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .input-field label {
+            font-size: 18px;
+            color: #2C3E50;
+            margin-bottom: 10px;
+        }
+        .input-field input {
+            padding: 10px;
+            font-size: 18px;
+            border: 2px solid #2980B9;
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.3s;
+            background: linear-gradient(145deg, #e6e6e6, #ffffff);
+            box-shadow: 5px 5px 10px #cccccc, -5px -5px 10px #ffffff;
+            margin-bottom: 20px;
+            width: 300px;
+            text-align: center;
+        }
+        .input-field input:focus {
+            border-color: #3498DB;
+            box-shadow: inset 5px 5px 10px #cccccc, inset -5px -5px 10px #ffffff;
+        }
+        .input-field button {
+            padding: 10px 20px;
+            font-size: 18px;
+            color: #fff;
+            background-color: #2980B9;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin: 5px;
+        }
+        .input-field button:hover {
+            background-color: #3498DB;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap'); /* Import Great Vibes font */
+        .page-logo {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+        }
+        .page-logo img {
+            width: 80px; /* Adjust the width as needed */
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        Get Your Certificate
+        <div class="page-logo">
+            <img src="logo-transparent-png.png" alt="Your Logo">
+        </div>
+    </div>
+
+    <div class="certificate" id="certificate">
+        <div class="logo">
+            <img src="logo-png.png" alt="Your Logo">
+        </div>
+
+        <h1>CERTIFICATE OF ACHIEVEMENT</h1>
+        <p class="decoration">This certifies that</p>
+        <h2 id="userName" class="highlight">[Recipient’s Name]</h2>
+        <p id="userEmail" class="email">[Recipient’s Email]</p> <!-- Display email -->
+        <p class="decoration">has successfully completed the</p>
+        <h2 class="highlight">e-Governance Mastery Program</h2>
+        <p class="decoration">with outstanding performance and dedication.</p>
+        <div class="signature">Chandresh</div> <!-- Enhanced signature -->
+        <div class="professor">
+            <div class="provided-by">Provided by</div>
+            Mr. Anand Kumar Tandekar <!-- Professor's name -->
+        </div>
+    </div>
+
+    <div class="input-field">
+        <label for="name">Enter Name:</label>
+        <input type="text" id="name" placeholder="Enter your name here">
+        <label for="email">Enter Email:</label> <!-- Email input -->
+        <input type="email" id="email" placeholder="Enter your email here">
+        <button onclick="downloadCertificate()">Download Certificate</button>
+    </div>
+
+    <script>
+        function downloadCertificate() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            if (!name || !email) {
+                alert("Please enter your name and email to generate the certificate.");
+                return;
+            }
+            const certificate = document.getElementById('certificate');
+            const userNameElement = document.getElementById('userName');
+            const userEmailElement = document.getElementById('userEmail');
+            userNameElement.innerText = name;
+            userEmailElement.innerText = email;
+            certificate.style.display = 'block';
+
+            html2canvas(certificate).then(canvas => {
+                const imgData = canvas.toDataURL('image/png');
+                const link = document.createElement('a');
+                link.download = 'certificate.png';
+                link.href = imgData;
+                link.click();
+
+                certificate.style.display = 'none';
+            }).catch(error => {
+                console.error('Error generating the certificate:', error);
+                alert("There was an error generating the certificate. Please try again.");
+            });
+        }
+
+        const script = document.createElement('script');
+        script.src = "https://cdnjs..com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+        document.head.appendChild(script);
+    </script>
+</body>
+</html>
